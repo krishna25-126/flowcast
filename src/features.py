@@ -6,6 +6,10 @@ Every feature at time t uses only data available at or before t:
   * time encodings are deterministic calendar facts of t
 This mirrors the stock report's 200-day-MA leakage rule.
 
+Targets are the ONE deliberate forward-look: target_<col>[t] = <col>[t+1],
+created in add_targets(). Keeping that in one function makes the single
+forward-look trivially auditable.
+
 Schema note: the weather table's foreign key is `station_id` and its rainfall
 column is `rainfall`. The traffic table references it as `weather_station_id`.
 We rename on the weather side BEFORE the join so one canonical name flows
@@ -113,6 +117,18 @@ def add_rolling_features(df: pd.DataFrame, cols: list[str], windows: list[int]) 
     return df
 
 
+def add_targets(df: pd.DataFrame) -> pd.DataFrame:
+    """Create next-window targets: target_<col>[t] = <col>[t+1] per road.
+
+    This is the ONE place where we deliberately look forward — the target is
+    what the model is predicting. Every *feature* remains past-only.
+    """
+    df = df.copy()
+    for tgt in TARGETS:
+        df[f"target_{tgt}"] = df.groupby("road_id")[tgt].shift(-1)
+    return df
+
+
 # --------------------------------------------------------------------------- #
 # Orchestration
 # --------------------------------------------------------------------------- #
@@ -125,6 +141,7 @@ def build_features(cfg: dict | None = None) -> pd.DataFrame:
     df = add_weather_flags(df)
     df = add_lag_features(df, ["traffic_volume", "avg_speed"], lags=[1, 2, 4, 48])
     df = add_rolling_features(df, ["traffic_volume"], windows=[2, 4, 48])
+    df = add_targets(df)
     df = df.replace([np.inf, -np.inf], np.nan)
 
     out = resolve(cfg["paths"]["processed_dir"])
@@ -141,7 +158,7 @@ if __name__ == "__main__":
     df = build_features()
     print("\nShape:", df.shape)
     new_cols = [c for c in df.columns if any(
-        k in c for k in ("lag", "roll", "wx_", "is_", "hour", "dow"))]
+        k in c for k in ("lag", "roll", "wx_", "is_", "hour", "dow", "target_"))]
     print(f"\nNew engineered columns ({len(new_cols)}):", new_cols)
     print("\nMissing fraction (top 8):")
     print(df.isna().mean().sort_values(ascending=False).head(8).round(3))
