@@ -1,10 +1,10 @@
 # FlowCast — Data-Quality & EDA Report (Day 4)
 
-Source: `data/processed/merged.parquet`  |  **176,701 rows × 52 cols**
+Source: `data/processed/merged.parquet`  |  **176,701 rows × 55 cols**
 
 ## 1. Missing values
 
-- Columns with any gaps: **20** of 52
+- Columns with any gaps: **23** of 55
 - Worst column: **holiday_name** at 96.0%
 
 | Column | Missing fraction |
@@ -15,10 +15,10 @@ Source: `data/processed/merged.parquet`  |  **176,701 rows × 52 cols**
 | `visibility` | 50.51% |
 | `weather_condition` | 50.40% |
 | `precipitation` | 50.00% |
-| `traffic_volume_lag48` | 0.68% |
 | `avg_speed_lag48` | 0.68% |
-| `traffic_volume_roll48_std` | 0.34% |
+| `traffic_volume_lag48` | 0.68% |
 | `traffic_volume_roll48_mean` | 0.34% |
+| `traffic_volume_roll48_std` | 0.34% |
 
 **Interpretation.** Long-window features (`lag48`, `roll48_*`) are missing only for the first 48 windows of each road's series — a structural gap, not a data defect. Everything else is under 1%.
 
