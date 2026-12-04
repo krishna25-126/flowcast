@@ -77,7 +77,7 @@ def add_time_encodings(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     df["hour"] = df["dt"].dt.hour
     df["minute"] = df["dt"].dt.minute
-    df["dow"] = df["dt"].dt.dayofweek            # 0 = Monday
+    df["dow"] = df["dt"].dt.day_of_week          # 0 = Monday (pandas 2.x name)
     df["is_weekend"] = (df["dow"] >= 5).astype(int)
     df["is_rush_am"] = df["hour"].between(7, 9).astype(int)
     df["is_rush_pm"] = df["hour"].between(17, 19).astype(int)
