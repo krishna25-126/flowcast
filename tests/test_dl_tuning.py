@@ -7,6 +7,7 @@ from src.dl_tuning import GRUCellFromScratch, GRUModel, run
 from src.utils import load_config
 
 CFG = load_config()
+slow = pytest.mark.slow
 
 
 # --------------------------------------------------------------------------- #
@@ -39,19 +40,23 @@ def trained():
     return run(CFG)
 
 
+@slow
 def test_sweep_has_three_models(trained):
     assert len(trained["board"]) == 3
 
 
+@slow
 def test_sweep_metrics_finite(trained):
     for col in ("MAE", "RMSE", "MAPE"):
         assert np.isfinite(trained["board"][col]).all()
 
 
+@slow
 def test_gru_trained(trained):
     assert "GRU@32" in trained["board"].index
 
 
+@slow
 def test_prd_verdict_has_number(trained):
     assert trained["final"]["best_classical_rmse"] is not None
     assert trained["final"]["best_deep_rmse"] > 0

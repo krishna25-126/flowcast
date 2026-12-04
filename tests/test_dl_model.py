@@ -18,6 +18,7 @@ from src.dl_model import (
 from src.utils import load_config
 
 CFG = load_config()
+slow = pytest.mark.slow
 
 
 # --------------------------------------------------------------------------- #
@@ -69,11 +70,13 @@ def trained():
     return run(CFG)
 
 
+@slow
 def test_training_reduces_loss(trained):
     hist = trained["history"]["train"]
     assert hist[-1] < hist[0]
 
 
+@slow
 def test_lstm_metrics_finite(trained):
     for k in ("MAE", "RMSE", "MAPE"):
         assert np.isfinite(trained["metrics"][k])
