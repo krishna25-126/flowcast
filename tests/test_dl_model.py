@@ -4,6 +4,7 @@ Performance note: training the LSTM is expensive (~1-2 min per call). We
 train ONCE in a module-scoped fixture and reuse the result across all tests.
 """
 import numpy as np
+import pytest
 import torch
 
 from src.dl_model import (
@@ -62,9 +63,6 @@ def test_standardise_uses_train_stats():
 # --------------------------------------------------------------------------- #
 # One expensive training run, shared by the metrics tests below
 # --------------------------------------------------------------------------- #
-import pytest
-
-
 @pytest.fixture(scope="module")
 def trained():
     """Train the LSTM exactly once for this test module."""
