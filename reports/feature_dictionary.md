@@ -1,0 +1,61 @@
+# Feature dictionary
+
+Rows: 176,701  |  Columns: 55
+
+| Column | Type | Non-null |
+|---|---|---|
+| road_id | str | 176,701 |
+| road_name | str | 176,701 |
+| latitude | float64 | 176,701 |
+| longitude | float64 | 176,701 |
+| weather_station_id | str | 176,701 |
+| date | object | 176,701 |
+| time | str | 176,701 |
+| traffic_volume | float64 | 176,701 |
+| vehicle_count | int64 | 176,701 |
+| vehicle_type_dist | str | 176,701 |
+| avg_speed | float64 | 176,701 |
+| occupancy | float64 | 176,701 |
+| congestion_level | str | 176,701 |
+| travel_time | float64 | 176,701 |
+| accident_count | int64 | 176,701 |
+| signal_timing | int64 | 176,701 |
+| road_capacity | int64 | 176,701 |
+| dt | datetime64[us] | 176,701 |
+| weather_condition | str | 87,636 |
+| temperature | float64 | 87,007 |
+| visibility | float64 | 87,444 |
+| precipitation | float64 | 88,358 |
+| public_holiday | int64 | 176,701 |
+| holiday_name | str | 7,011 |
+| event_flag | int64 | 176,701 |
+| event_name | str | 7,038 |
+| roadwork_flag | int64 | 176,701 |
+| hour | int32 | 176,701 |
+| minute | int32 | 176,701 |
+| dow | int32 | 176,701 |
+| is_weekend | int64 | 176,701 |
+| is_rush_am | int64 | 176,701 |
+| is_rush_pm | int64 | 176,701 |
+| wx_clear | int64 | 176,701 |
+| wx_cloudy | int64 | 176,701 |
+| wx_rain | int64 | 176,701 |
+| wx_fog | int64 | 176,701 |
+| wx_adverse | int64 | 176,701 |
+| traffic_volume_lag1 | float64 | 176,676 |
+| traffic_volume_lag2 | float64 | 176,651 |
+| traffic_volume_lag4 | float64 | 176,601 |
+| traffic_volume_lag48 | float64 | 175,501 |
+| avg_speed_lag1 | float64 | 176,676 |
+| avg_speed_lag2 | float64 | 176,651 |
+| avg_speed_lag4 | float64 | 176,601 |
+| avg_speed_lag48 | float64 | 175,501 |
+| traffic_volume_roll2_mean | float64 | 176,651 |
+| traffic_volume_roll2_std | float64 | 176,651 |
+| traffic_volume_roll4_mean | float64 | 176,651 |
+| traffic_volume_roll4_std | float64 | 176,651 |
+| traffic_volume_roll48_mean | float64 | 176,101 |
+| traffic_volume_roll48_std | float64 | 176,101 |
+| target_traffic_volume | float64 | 176,676 |
+| target_congestion_level | str | 176,676 |
+| target_accident_count | float64 | 176,676 |
