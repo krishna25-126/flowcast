@@ -5,6 +5,7 @@ for the 25-segment Northline Corridor, using sensor, weather and calendar data, 
 the results through an interactive Streamlit dashboard.
 
 > **Status:** Step 1 of 10 complete (repo setup). See [docs/ROADMAP.md](docs/ROADMAP.md).
+**🚀 Live dashboard:** https://flowcast-0.streamlit.app/
 
 ## Targets (PRD section 3.3)
 | Task | Metric | Target |
